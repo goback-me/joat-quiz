@@ -184,12 +184,20 @@
           <span class="field-error" id="cf-name-error">Enter your first name</span>
         </div>
         <div class="field-group">
-          <input type="tel" id="cf-phone" placeholder="Mobile number" oninput="checkContact()" />
-          <span class="field-error" id="cf-phone-error">Enter a valid Australian mobile number (04XX XXX XXX)</span>
+          <input type="text" id="cf-last" placeholder="Last name" oninput="checkContact()" onblur="markTouched(this)" />
+          <span class="field-error" id="cf-last-error">Enter your last name</span>
         </div>
         <div class="field-group">
           <input type="email" id="cf-email" placeholder="Email address" oninput="checkContact()" />
           <span class="field-error" id="cf-email-error">Enter a valid email address</span>
+        </div>
+        <div class="field-group">
+          <input type="tel" id="cf-phone" placeholder="Mobile number" oninput="checkContact()" />
+          <span class="field-error" id="cf-phone-error">Enter a valid Australian mobile number (04XX XXX XXX)</span>
+        </div>
+        <div class="field-group">
+          <input type="text" id="cf-address" placeholder="Project address" oninput="checkContact()" onblur="markTouched(this)" />
+          <span class="field-error" id="cf-address-error">Enter the project address</span>
         </div>
         <input type="text" id="cf-hp" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;" />
       </div>
@@ -213,48 +221,40 @@
   var BOOK_URL_STANDARD = "https://joat.bathroomrennos.com.au/v3/book-ish/";
   var DISQUALIFY_KEY = "jake_quiz_website_disqualified";
 
+  // Mirrors the live joat.sydney/get-started survey, with the options moved
+  // under the right questions per the website review: Q2 gets the four
+  // services, Q3 gets the budget ranges, and "Which best describes you?"
+  // becomes the timeframe question.
   var QUESTIONS = [
-    { q: "q0", title: "Are you planning work on your home or property?",
-      sub: "Just confirming this is the right fit for what you need.",
+    { q: "q1", title: "Have you undertaken a building project before?",
+      sub: "This helps us tailor the discovery call to your experience.",
       options: [
-        { val: "yes", icon: "&#9989;", label: "Yes", sub: "I'm planning a build, renovation or maintenance job" },
-        { val: "no", icon: "&#128683;", label: "No", sub: "Not planning any work right now" }
-      ],
-      disqualifyOn: "no",
-      disqualifyTag: "Disqualified - No Project" },
-    { q: "q1", title: "What type of project are you building?",
+        { val: "yes", icon: "&#9989;", label: "Yes", sub: "I've done a building project before" },
+        { val: "no", icon: "&#10133;", label: "No", sub: "This is my first building project" }
+      ] },
+    { q: "q2", title: "What type of project are you building?",
       sub: "Pick the option that best matches your project.",
       options: [
         { val: "residential", icon: "&#127968;", label: "Residential construction", sub: "New home builds and residential construction" },
-        { val: "renovation", icon: "&#128296;", label: "Home renovation", sub: "Kitchens, bathrooms, extensions and full home renovations" },
-        { val: "granny-flat", icon: "&#127969;", label: "Granny flat", sub: "Design and build of a granny flat or secondary dwelling" },
-        { val: "maintenance", icon: "&#128736;&#65039;", label: "Maintenance", sub: "Carpentry, plumbing, repairs and upkeep for homes and rentals" }
+        { val: "granny-flat", icon: "&#127969;", label: "Granny flats", sub: "Design and build of a granny flat or secondary dwelling" },
+        { val: "maintenance", icon: "&#128736;&#65039;", label: "Maintenance", sub: "Carpentry, plumbing, repairs and upkeep for homes and rentals" },
+        { val: "renovation", icon: "&#128296;", label: "Home renovation", sub: "Kitchens, bathrooms, extensions and full home renovations" }
       ] },
-    { q: "q2", title: "What is your anticipated budget?",
+    { q: "q3", title: "What is your anticipated budget for this project?",
       sub: "A rough range is fine - it helps us point you to the right next step.",
       options: [
         { val: "under-10k", icon: "&#128181;", label: "Under $10,000", sub: "Smaller jobs, repairs and maintenance" },
         { val: "10-50k", icon: "&#128176;", label: "$10,000 - $50,000", sub: "Renovations and larger maintenance work" },
-        { val: "50-150k", icon: "&#128176;", label: "$50,000 - $150,000", sub: "Major renovations and granny flats" },
-        { val: "150-300k", icon: "&#127959;&#65039;", label: "$150,000 - $300,000", sub: "Large renovations, extensions and granny flats" },
-        { val: "300k-plus", icon: "&#127959;&#65039;", label: "$300,000+", sub: "Full residential construction" }
+        { val: "over-50k", icon: "&#127959;&#65039;", label: "Over $50,000", sub: "Major renovations, granny flats and new builds" }
       ] },
-    { q: "q3", title: "What is your timeframe?",
-      sub: "This helps us give you the most relevant next step.",
+    { q: "q4", title: "What is your timeframe?",
+      sub: "When are you looking to get started?",
       options: [
-        { val: "asap", icon: "&#128640;", label: "As soon as possible", sub: "Ready to move once the right builder is confirmed" },
-        { val: "1-3-months", icon: "&#128197;", label: "Within the next 1 to 3 months", sub: "Actively planning and comparing options now" },
-        { val: "3-6-months", icon: "&#128467;&#65039;", label: "In 3 to 6 months", sub: "Planning ahead for later this year" },
-        { val: "exploring", icon: "&#129517;", label: "Just exploring options", sub: "No firm timeline yet, still researching" }
-      ] },
-    { q: "q4", title: "Is your project within about an hour of Belmore?",
-      sub: "Our team is based in Belmore NSW 2192, so this just helps us confirm we can get out to your project.",
-      options: [
-        { val: "yes", icon: "&#9989;", label: "Yes", sub: "Within about an hour of Belmore" },
-        { val: "no", icon: "&#128683;", label: "No", sub: "Further out than that" }
-      ],
-      disqualifyOn: "no",
-      disqualifyTag: "Disqualified - Outside Service Area" }
+        { val: "immediately", icon: "&#128640;", label: "Immediately", sub: "Ready to move once the right builder is confirmed" },
+        { val: "1-3-months", icon: "&#128197;", label: "In 1-3 months", sub: "Actively planning and comparing options now" },
+        { val: "3-6-months", icon: "&#128467;&#65039;", label: "In 3-6 months", sub: "Planning ahead" },
+        { val: "not-sure", icon: "&#129517;", label: "Not sure yet", sub: "No firm timeline yet, still researching" }
+      ] }
   ];
 
   function renderQuestionSteps() {
@@ -404,23 +404,31 @@
 
   function checkContact() {
     var nameEl = document.getElementById("cf-name");
+    var lastEl = document.getElementById("cf-last");
     var phoneEl = document.getElementById("cf-phone");
     var emailEl = document.getElementById("cf-email");
+    var addressEl = document.getElementById("cf-address");
 
     var fn = nameEl.value.trim();
+    var ln = lastEl.value.trim();
     var ph = phoneEl.value.trim();
     var em = emailEl.value.trim();
+    var ad = addressEl.value.trim();
 
     var nameOk = fn.length > 0;
+    var lastOk = ln.length > 0;
     var phoneOk = isValidPhone(ph);
     var emailOk = isValidEmail(em);
+    var addressOk = ad.length > 0;
 
     setFieldValidity(nameEl, "cf-name-error", nameEl.dataset.touched === "1" && !nameOk);
+    setFieldValidity(lastEl, "cf-last-error", lastEl.dataset.touched === "1" && !lastOk);
     setFieldValidity(phoneEl, "cf-phone-error", ph.length > 0 && !phoneOk);
     setFieldValidity(emailEl, "cf-email-error", em.length > 0 && !emailOk);
+    setFieldValidity(addressEl, "cf-address-error", addressEl.dataset.touched === "1" && !addressOk);
 
     var btn = document.getElementById("next-contact");
-    if (nameOk && phoneOk && emailOk) { btn.classList.add("enabled"); }
+    if (nameOk && lastOk && phoneOk && emailOk && addressOk) { btn.classList.add("enabled"); }
     else { btn.classList.remove("enabled"); }
   }
 
@@ -452,27 +460,27 @@
     var minWait = new Promise(function(resolve) { setTimeout(resolve, 600); });
     Promise.all([Promise.race([submitLead(), maxWait]), minWait]).then(function() {
       var name = document.getElementById("cf-name").value.trim();
+      var last = document.getElementById("cf-last").value.trim();
       var phone = document.getElementById("cf-phone").value.trim();
       var email = document.getElementById("cf-email").value.trim();
-      window.top.location.href = withContactParams(thankYouUrl(), name, phone, email);
+      window.top.location.href = withContactParams(thankYouUrl(), name, last, phone, email);
     });
   }
 
-  // Where a qualified submission lands depends on the timeframe answer (q3):
-  // "asap" gets the priority page, anything else gets the softer one.
+  // Where a qualified submission lands depends on the timeframe answer (q4):
+  // "immediately" gets the priority page, anything else gets the softer one.
   function thankYouUrl() {
-    return answers.q3 === "asap" ? BOOK_URL_PRIORITY : BOOK_URL_STANDARD;
+    return answers.q4 === "immediately" ? BOOK_URL_PRIORITY : BOOK_URL_STANDARD;
   }
 
   // Appends the visitor's contact details as query params onto the target
-  // URL (first_name/last_name/phone/email) so that page can pre-fill them -
-  // there's no separate last-name field in this form, so it's always "-".
+  // URL (first_name/last_name/phone/email) so that page can pre-fill them.
   // Uses the URL API so this works whether the URL already has its own
   // query string or not.
-  function withContactParams(url, name, phone, email) {
+  function withContactParams(url, name, last, phone, email) {
     var u = new URL(url, window.location.href);
     u.searchParams.set("first_name", name || "");
-    u.searchParams.set("last_name", "-");
+    u.searchParams.set("last_name", last || "-");
     u.searchParams.set("phone", phone || "");
     u.searchParams.set("email", email || "");
     return u.toString();
@@ -487,17 +495,24 @@
   function submitLead() {
     var answersByHeading = {};
     QUESTIONS.forEach(function(q) { answersByHeading[q.title] = answerLabel(q.q, answers[q.q]); });
+    var lastName = document.getElementById("cf-last").value.trim();
+    var address = document.getElementById("cf-address").value.trim();
+    // submit-lead.js only forwards known fields, so last name and the full
+    // project address also ride along in answers for the webhook.
+    answersByHeading["Last name"] = lastName;
+    answersByHeading["Project address"] = address;
 
     var payload = {
       name: document.getElementById("cf-name").value.trim(),
       phone: document.getElementById("cf-phone").value.trim(),
       email: document.getElementById("cf-email").value.trim(),
-      suburb: answerLabel("q4", answers.q4),
-      // Supabase columns are fixed as q1..q6: q1 = project type,
-      // q2 = budget, q3 = timeframe; q4-q6 are unused by this form.
+      suburb: address,
+      // Supabase columns are fixed as q1..q6: q1 = built before, q2 = project
+      // type, q3 = budget, q4 = timeframe; q5-q6 are unused by this form.
       q1: answers.q1,
       q2: answers.q2,
       q3: answers.q3,
+      q4: answers.q4,
       answers: answersByHeading,
       lead_source: tracking.lead_source,
       campaign: tracking.campaign,
