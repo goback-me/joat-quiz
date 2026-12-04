@@ -1,0 +1,527 @@
+  <!DOCTYPE html>
+  <!-- Website "Get started" form - copy of index-v2.html rebuilt around the
+       four JOAT services (residential construction, home renovation,
+       granny flats, maintenance). index-v2.html is unchanged. -->
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Started - Jake of All Trades</title>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1216030470502878');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1216030470502878&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+    <!-- Tracking -->
+<script defer src="https://data.tryrevvy.com.au/embed-track.js"
+        data-form-id="joat-quiz-website"
+        data-parent-domain="joat.bathroomrennos.com.au"
+        data-auto-track="true"
+        data-step-selector=".step"
+        data-active-class="active"
+        data-submit-match="/api/submit-lead"></script>
+  <!-- End Tracking -->
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --bg: #f8f8f8;
+    --ink: #1a1a18;
+    --muted: #666;
+    --line: #e8e8e4;
+    --blue: #1a6ef5;
+    --blue-soft: #f0f6ff;
+    --radius-lg: 12px;
+    --radius-md: 12px;
+    --radius-sm: 12px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; border-radius: 12px; overflow: hidden; }
+  body { font-family: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; border-radius: 12px; }
+  .quiz-outer { max-width: 720px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 2rem) 1rem 4rem; }
+  body.report-only { min-height: 0; }
+  body.report-only .quiz-outer { padding-bottom: 1.5rem; }
+  .progress-bar-bg { height: 8px; background: #e0e0db; border-radius: 5px; margin-bottom: clamp(1.5rem, 5vw, 2.5rem); overflow: hidden; }
+  .progress-bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #1a6ef5 0%, #5fa8ff 50%, #1a6ef5 100%);
+  background-size: 200% 100%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+  .step { display: none; }
+  .step.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .eyebrow { font-size: 12px; color: #999; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 600; }
+  .q-title { font-size: clamp(20px, 5vw, 24px); font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.3; }
+  .q-sub { font-size: 14.5px; color: var(--muted); margin-bottom: 1.75rem; line-height: 1.6; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-md); cursor: pointer; text-align: left; font-size: 15px; color: var(--ink); transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.1s; width: 100%; box-shadow: 0 1px 2px rgba(0,0,0,0.02); appearance: none; font-family: inherit; }
+  .opt-btn:hover { border-color: var(--blue); background: var(--blue-soft); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,110,245,0.08); }
+  .opt-btn:active { transform: translateY(0) scale(0.99); }
+  .opt-btn.selected { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 4px 12px rgba(26,110,245,0.1); }
+  .opt-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; transition: background 0.15s, border-color 0.15s; }
+  .opt-btn.selected .opt-icon { background: var(--blue); border-color: var(--blue); }
+  .opt-label { flex: 1; min-width: 0; }
+  .opt-label strong { display: block; font-weight: 600; font-size: 15px; }
+  .opt-label span { font-size: 13px; color: #888; margin-top: 2px; display: block; line-height: 1.4; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 2rem; }
+  .btn-back { background: none; border: 1.5px solid #e0e0db; border-radius: var(--radius-sm); padding: 12px 20px; font-size: 14px; color: #888; cursor: pointer; font-weight: 500; transition: border-color 0.15s, color 0.15s; min-height: 44px; font-family: inherit; flex-shrink: 0; }
+  .btn-back:hover { border-color: #aaa; color: #444; }
+  .btn-next { background: var(--blue); border: none; border-radius: var(--radius-sm); padding: 13px 28px; font-size: 15px; font-weight: 600; color: #fff; cursor: pointer; opacity: 0.35; pointer-events: none; transition: opacity 0.15s, transform 0.1s; min-height: 44px; flex: 1; max-width: 240px; margin-left: auto; font-family: inherit; }
+  .btn-next.enabled { opacity: 1; pointer-events: auto; }
+  .btn-next.enabled:hover { opacity: 0.9; }
+  .btn-next.enabled:active { transform: scale(0.98); }
+  .contact-form { display: flex; flex-direction: column; gap: 12px; margin-top: 1.5rem; }
+  .contact-form input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); font-size: 16px; background: #fff; color: var(--ink); transition: border-color 0.15s, box-shadow 0.15s; font-family: inherit; min-height: 48px; }
+  .contact-form input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,110,245,0.12); }
+  .contact-form input::placeholder { color: #bbb; }
+  .contact-form input.input-error { border-color: #ef4444; }
+  .contact-form input.input-error:focus { box-shadow: 0 0 0 3px rgba(239,68,68,0.12); }
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-error { display: none; font-size: 12.5px; color: #ef4444; padding-left: 2px; line-height: 1.4; }
+  .field-error.visible { display: block; }
+  .report-wrap { padding-top: 0.5rem; }
+  .report-hero { border: 1.5px solid var(--line); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1.25rem; background: #fff; }
+  .report-hero-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #999; margin-bottom: 0.5rem; }
+  .report-hero-title { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+  .report-hero-sub { font-size: 14px; color: #888; margin-top: 0.35rem; line-height: 1.55; }
+  .includes-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 1rem; }
+  .includes-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #555; }
+  .includes-list li::before { content: '✓'; color: #22c55e; font-weight: 700; flex-shrink: 0; }
+  .risk-section-label { font-size: 12px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.08em; margin: 1.75rem 0 0.75rem; }
+  .risk-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.25rem; }
+  .risk-card { border-radius: var(--radius-md); padding: 1.1rem 1.25rem; border: 1.5px solid; }
+  .risk-card.green { background: #f0fdf4; border-color: #86efac; }
+  .risk-card.amber { background: #fffbeb; border-color: #fcd34d; }
+  .risk-card.red { background: #fef2f2; border-color: #fca5a5; }
+  .risk-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 0.35rem; }
+  .risk-card-icon { font-size: 18px; flex-shrink: 0; }
+  .risk-card-title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .risk-card.green .risk-card-title { color: #15803d; }
+  .risk-card.amber .risk-card-title { color: #b45309; }
+  .risk-card.red .risk-card-title { color: #b91c1c; }
+  .risk-card-body { font-size: 14px; color: #555; line-height: 1.55; padding-left: 28px; }
+  .verdict-box { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-md); padding: 1.4rem; margin-bottom: 1.25rem; }
+  .verdict-box h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+  .verdict-box p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .cta-box { background: #1a1a18; border-radius: var(--radius-lg); padding: clamp(1.5rem, 5vw, 2rem); text-align: center; margin-top: 1.5rem; }
+  .cta-box h3 { font-size: clamp(18px, 4.5vw, 20px); font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+  .cta-box p { font-size: 15px; color: #aaa; margin-bottom: 1.5rem; line-height: 1.6; }
+  .cta-main-btn { display: inline-block; background: var(--blue); color: #fff; border: none; border-radius: 12px; padding: 16px 32px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; min-height: 52px; transition: opacity 0.15s, transform 0.1s; font-family: inherit; }
+  .cta-main-btn:hover { opacity: 0.9; }
+  .cta-main-btn:active { transform: scale(0.98); }
+  .cta-note { font-size: 12px; color: #888; text-align: center; margin-top: 1rem; line-height: 1.5; }
+
+  .opt-btn:focus-visible, .btn-next:focus-visible, .btn-back:focus-visible, .cta-main-btn:focus-visible {
+    outline: 2px solid var(--blue); outline-offset: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .q-sub { display: none; }
+    .quiz-outer { padding-bottom: 110px; }
+    .opt-btn { padding: 13px 14px; gap: 12px; }
+    .opt-icon { width: 34px; height: 34px; font-size: 16px; }
+    .nav-row {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      margin: 0;
+      padding: 12px 16px calc(12px + var(--safe-b));
+      background: rgba(245,245,243,0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+      z-index: 30;
+    }
+    .cta-box { padding: 1.5rem 1.25rem; }
+    .risk-card { padding: 1rem; }
+    .risk-card-body { padding-left: 0; margin-top: 0.5rem; }
+    .risk-card-head { margin-bottom: 0; }
+  }
+
+  @media (max-width: 360px) {
+    .q-title { font-size: 19px; }
+    .opt-label strong { font-size: 14px; }
+    .opt-label span { font-size: 12.5px; }
+  }
+  </style>
+  </head>
+  <body>
+  <div class="quiz-outer">
+
+    <div class="progress-bar-bg" id="progressBg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+
+    <!-- Questions: rendered from QUESTIONS by renderQuestionSteps() -->
+    <div id="question-steps"></div>
+
+    <!-- CONTACT -->
+    <div class="step" id="step-contact">
+      <div class="q-title">Where can we reach you?</div>
+      <div class="q-sub">Leave your details and our team will be in touch to talk through your project.</div>
+      <div class="contact-form">
+        <div class="field-group">
+          <input type="text" id="cf-name" placeholder="First name" oninput="checkContact()" onblur="markTouched(this)" />
+          <span class="field-error" id="cf-name-error">Enter your first name</span>
+        </div>
+        <div class="field-group">
+          <input type="tel" id="cf-phone" placeholder="Mobile number" oninput="checkContact()" />
+          <span class="field-error" id="cf-phone-error">Enter a valid Australian mobile number (04XX XXX XXX)</span>
+        </div>
+        <div class="field-group">
+          <input type="email" id="cf-email" placeholder="Email address" oninput="checkContact()" />
+          <span class="field-error" id="cf-email-error">Enter a valid email address</span>
+        </div>
+        <input type="text" id="cf-hp" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;" />
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack()">&larr; Back</button>
+        <button class="btn-next" id="next-contact" onclick="submitForm()">Get started &rarr;</button>
+      </div>
+    </div>
+
+  </div>
+  <script>
+  var answers = {};
+  var navStack = ["1"];
+  var currentStep = "1";
+
+  // Per-form redirect targets and storage key. The redirect URLs are still
+  // the existing joat.bathroomrennos.com.au pages until the website's own
+  // thank-you / disqualify pages exist - swap them here when they do.
+  var DISQUALIFY_URL = "https://joat.bathroomrennos.com.au/appreciated";
+  var BOOK_URL_PRIORITY = "https://joat.bathroomrennos.com.au/v3/book/";
+  var BOOK_URL_STANDARD = "https://joat.bathroomrennos.com.au/v3/book-ish/";
+  var DISQUALIFY_KEY = "jake_quiz_website_disqualified";
+
+  var QUESTIONS = [
+    { q: "q0", title: "Are you planning work on your home or property?",
+      sub: "Just confirming this is the right fit for what you need.",
+      options: [
+        { val: "yes", icon: "&#9989;", label: "Yes", sub: "I'm planning a build, renovation or maintenance job" },
+        { val: "no", icon: "&#128683;", label: "No", sub: "Not planning any work right now" }
+      ],
+      disqualifyOn: "no",
+      disqualifyTag: "Disqualified - No Project" },
+    { q: "q1", title: "What type of project are you building?",
+      sub: "Pick the option that best matches your project.",
+      options: [
+        { val: "residential", icon: "&#127968;", label: "Residential construction", sub: "New home builds and residential construction" },
+        { val: "renovation", icon: "&#128296;", label: "Home renovation", sub: "Kitchens, bathrooms, extensions and full home renovations" },
+        { val: "granny-flat", icon: "&#127969;", label: "Granny flat", sub: "Design and build of a granny flat or secondary dwelling" },
+        { val: "maintenance", icon: "&#128736;&#65039;", label: "Maintenance", sub: "Carpentry, plumbing, repairs and upkeep for homes and rentals" }
+      ] },
+    { q: "q2", title: "What is your anticipated budget?",
+      sub: "A rough range is fine - it helps us point you to the right next step.",
+      options: [
+        { val: "under-10k", icon: "&#128181;", label: "Under $10,000", sub: "Smaller jobs, repairs and maintenance" },
+        { val: "10-50k", icon: "&#128176;", label: "$10,000 - $50,000", sub: "Renovations and larger maintenance work" },
+        { val: "50-150k", icon: "&#128176;", label: "$50,000 - $150,000", sub: "Major renovations and granny flats" },
+        { val: "150-300k", icon: "&#127959;&#65039;", label: "$150,000 - $300,000", sub: "Large renovations, extensions and granny flats" },
+        { val: "300k-plus", icon: "&#127959;&#65039;", label: "$300,000+", sub: "Full residential construction" }
+      ] },
+    { q: "q3", title: "What is your timeframe?",
+      sub: "This helps us give you the most relevant next step.",
+      options: [
+        { val: "asap", icon: "&#128640;", label: "As soon as possible", sub: "Ready to move once the right builder is confirmed" },
+        { val: "1-3-months", icon: "&#128197;", label: "Within the next 1 to 3 months", sub: "Actively planning and comparing options now" },
+        { val: "3-6-months", icon: "&#128467;&#65039;", label: "In 3 to 6 months", sub: "Planning ahead for later this year" },
+        { val: "exploring", icon: "&#129517;", label: "Just exploring options", sub: "No firm timeline yet, still researching" }
+      ] },
+    { q: "q4", title: "Is your project within about an hour of Belmore?",
+      sub: "Our team is based in Belmore NSW 2192, so this just helps us confirm we can get out to your project.",
+      options: [
+        { val: "yes", icon: "&#9989;", label: "Yes", sub: "Within about an hour of Belmore" },
+        { val: "no", icon: "&#128683;", label: "No", sub: "Further out than that" }
+      ],
+      disqualifyOn: "no",
+      disqualifyTag: "Disqualified - Outside Service Area" }
+  ];
+
+  function renderQuestionSteps() {
+    var html = "";
+    QUESTIONS.forEach(function(q, i) {
+      var n = i + 1;
+      var isLast = n === QUESTIONS.length;
+      var nextArg = isLast ? "'contact'" : (n + 1);
+      html += '<div class="step' + (n === 1 ? ' active' : '') + '" id="step-' + n + '">';
+      html += '<div class="q-title">' + q.title + '</div>';
+      html += '<div class="q-sub">' + q.sub + '</div>';
+      html += '<div class="options">';
+      q.options.forEach(function(o) {
+        html += '<button class="opt-btn" data-val="' + o.val + '" onclick="selectOpt(this,\'' + q.q + '\',' + nextArg + ')">' +
+          '<div class="opt-icon">' + o.icon + '</div>' +
+          '<div class="opt-label"><strong>' + o.label + '</strong><span>' + o.sub + '</span></div></button>';
+      });
+      html += '</div>' + (n === 1 ? '' : '<div class="nav-row"><button class="btn-back" onclick="goBack()">&larr; Back</button></div>') + '</div>';
+    });
+    document.getElementById("question-steps").innerHTML = html;
+  }
+  var embedParams = new URLSearchParams(window.location.search);
+  // Ad/campaign tracking: ?lead_source=facebook&campaign=..&ad_name=..&adset=..
+  // (plus utm_source/utm_medium/utm_campaign/utm_content/utm_adset/utm_ad) forwarded
+  // in from the host page's own URL (see embed snippet), plus the page it was
+  // shown on - sent through to the lead webhook on submit.
+  var tracking = {
+    lead_source: embedParams.get("lead_source") || "",
+    campaign: embedParams.get("campaign") || "",
+    ad_name: embedParams.get("ad_name") || "",
+    adset: embedParams.get("adset") || "",
+    utm_source: embedParams.get("utm_source") || "",
+    utm_medium: embedParams.get("utm_medium") || "",
+    utm_campaign: embedParams.get("utm_campaign") || "",
+    utm_content: embedParams.get("utm_content") || "",
+    utm_adset: embedParams.get("utm_adset") || "",
+    utm_ad: embedParams.get("utm_ad") || "",
+    page_url: embedParams.get("page_url") || (window.self !== window.top ? document.referrer : window.location.href)
+  };
+  // Storage can throw (sandboxed iframes, some private modes) - treat that
+  // as "not disqualified" rather than letting it stop the form rendering.
+  var wasDisqualified = false;
+  try { wasDisqualified = localStorage.getItem(DISQUALIFY_KEY) === "1"; } catch (e) { /* no-op */ }
+  if (wasDisqualified) {
+    // Already disqualified on a previous visit (same browser) - skip the
+    // form entirely and send them straight back to the disqualify page.
+    window.top.location.href = DISQUALIFY_URL;
+  } else {
+    renderQuestionSteps();
+    updateProgress();
+  }
+
+  function selectOpt(btn, q, next) {
+    var opts = btn.closest(".options").querySelectorAll(".opt-btn");
+    opts.forEach(function(b) { b.classList.remove("selected"); });
+    btn.classList.add("selected");
+    answers[q] = btn.getAttribute("data-val");
+    var question = QUESTIONS.filter(function(x) { return x.q === q; })[0];
+    if (question && question.disqualifyOn === answers[q]) {
+      showDisqualified(question);
+      return;
+    }
+    setTimeout(function() { goNext(next); }, 350);
+  }
+
+  // Fires a Meta Pixel custom event (so disqualifications, and why, are
+  // visible in Events Manager), remembers it so a reload/revisit skips
+  // straight back to the disqualify page instead of offering the quiz
+  // again, then redirects there now - this form has its own localStorage
+  // key (DISQUALIFY_KEY) so it doesn't share state with the other forms.
+  function showDisqualified(question) {
+    if (window.fbq) { fbq('trackCustom', 'Disqualified', { reason: question.disqualifyTag }); }
+    try { localStorage.setItem(DISQUALIFY_KEY, "1"); } catch (e) { /* no-op */ }
+    window.top.location.href = DISQUALIFY_URL;
+  }
+
+  function goNext(next) {
+    navStack.push(currentStep);
+    goToStep(String(next));
+  }
+
+  function goBack() {
+    if (navStack.length > 1) {
+      var prev = navStack.pop();
+      goToStep(prev);
+    }
+  }
+
+  function goToStep(step) {
+    document.querySelectorAll(".step").forEach(function(s) { s.classList.remove("active"); });
+    var el = document.getElementById("step-" + step);
+    if (el) { el.classList.add("active"); }
+    currentStep = step;
+    updateProgress();
+    window.scrollTo(0, 0);
+    notifyEmbedResize();
+  }
+
+  // ---- Embed / resizable-iframe support ----
+  // When this page is loaded inside an <iframe> (see embed.js), it reports its
+  // own content height to the parent window via postMessage so the host page
+  // can resize the iframe to fit - no fixed height or scrollbars needed.
+  var lastReportedHeight = 0;
+  function notifyEmbedResize() {
+    if (window.self === window.top) { return; }
+    // .quiz-outer, not document.documentElement - body has min-height:100vh
+    // for standalone viewing, which would otherwise force every step to
+    // report full-viewport height regardless of how little content it has.
+    var content = document.querySelector(".quiz-outer");
+    var height = content ? Math.ceil(content.getBoundingClientRect().height) : 0;
+    if (!height || height === lastReportedHeight) { return; }
+    lastReportedHeight = height;
+    try {
+      window.parent.postMessage({ type: "jake-form-resize", height: height }, "*");
+    } catch (e) { /* no-op */ }
+  }
+  if (window.self !== window.top && "ResizeObserver" in window) {
+    var embedResizeTarget = document.querySelector(".quiz-outer") || document.documentElement;
+    new ResizeObserver(notifyEmbedResize).observe(embedResizeTarget);
+  }
+  window.addEventListener("load", notifyEmbedResize);
+  window.addEventListener("orientationchange", function () { setTimeout(notifyEmbedResize, 300); });
+
+  function updateProgress() {
+    var total = QUESTIONS.length + 1; // questions + contact step
+    var cur = currentStep === "contact" ? total : (parseInt(currentStep, 10) || 0);
+    var pct = Math.round((cur / total) * 100);
+    document.getElementById("progressFill").style.width = pct + "%";
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  }
+
+  function isValidPhone(phone) {
+    if (!/^[0-9+\-\s()]+$/.test(phone)) { return false; }
+    var digits = phone.replace(/\D/g, "");
+    if (digits.length === 11 && digits.indexOf("61") === 0) { digits = "0" + digits.slice(2); }
+    return /^04\d{8}$/.test(digits); // AU mobile: 04XX XXX XXX (10 digits)
+  }
+
+  function setFieldValidity(inputEl, errorId, hasError) {
+    inputEl.classList.toggle("input-error", hasError);
+    var errEl = document.getElementById(errorId);
+    if (errEl) { errEl.classList.toggle("visible", hasError); }
+  }
+
+  function checkContact() {
+    var nameEl = document.getElementById("cf-name");
+    var phoneEl = document.getElementById("cf-phone");
+    var emailEl = document.getElementById("cf-email");
+
+    var fn = nameEl.value.trim();
+    var ph = phoneEl.value.trim();
+    var em = emailEl.value.trim();
+
+    var nameOk = fn.length > 0;
+    var phoneOk = isValidPhone(ph);
+    var emailOk = isValidEmail(em);
+
+    setFieldValidity(nameEl, "cf-name-error", nameEl.dataset.touched === "1" && !nameOk);
+    setFieldValidity(phoneEl, "cf-phone-error", ph.length > 0 && !phoneOk);
+    setFieldValidity(emailEl, "cf-email-error", em.length > 0 && !emailOk);
+
+    var btn = document.getElementById("next-contact");
+    if (nameOk && phoneOk && emailOk) { btn.classList.add("enabled"); }
+    else { btn.classList.remove("enabled"); }
+  }
+
+  function markTouched(el) {
+    el.dataset.touched = "1";
+    checkContact();
+  }
+
+  // Brisbane is UTC+10 year-round (no daylight saving), which is what Meta
+  // Ads Manager displays for an AU ad account. Raw toISOString() is UTC, so
+  // overnight leads (midnight-10am Brisbane) landed on the previous calendar
+  // day versus what Meta showed - this shifts the instant then relabels the
+  // offset, so it's still a valid, unambiguous ISO 8601 timestamp.
+  function brisbaneTimestamp() {
+    var shifted = new Date(Date.now() + 10 * 60 * 60 * 1000);
+    return shifted.toISOString().replace("Z", "+10:00");
+  }
+
+  function submitForm() {
+    var btn = document.getElementById("next-contact");
+    if (!btn.classList.contains("enabled")) { return; }
+    btn.classList.remove("enabled");
+    btn.textContent = "Submitting...";
+
+    // ponytail: 4s cap so a stalled request never strands the user here, and
+    // a 600ms floor so the loading state is never a 0ms flash on fast/failed
+    // requests. Raise the cap if leads regularly need longer than that to save.
+    var maxWait = new Promise(function(resolve) { setTimeout(resolve, 4000); });
+    var minWait = new Promise(function(resolve) { setTimeout(resolve, 600); });
+    Promise.all([Promise.race([submitLead(), maxWait]), minWait]).then(function() {
+      var name = document.getElementById("cf-name").value.trim();
+      var phone = document.getElementById("cf-phone").value.trim();
+      var email = document.getElementById("cf-email").value.trim();
+      window.top.location.href = withContactParams(thankYouUrl(), name, phone, email);
+    });
+  }
+
+  // Where a qualified submission lands depends on the timeframe answer (q3):
+  // "asap" gets the priority page, anything else gets the softer one.
+  function thankYouUrl() {
+    return answers.q3 === "asap" ? BOOK_URL_PRIORITY : BOOK_URL_STANDARD;
+  }
+
+  // Appends the visitor's contact details as query params onto the target
+  // URL (first_name/last_name/phone/email) so that page can pre-fill them -
+  // there's no separate last-name field in this form, so it's always "-".
+  // Uses the URL API so this works whether the URL already has its own
+  // query string or not.
+  function withContactParams(url, name, phone, email) {
+    var u = new URL(url, window.location.href);
+    u.searchParams.set("first_name", name || "");
+    u.searchParams.set("last_name", "-");
+    u.searchParams.set("phone", phone || "");
+    u.searchParams.set("email", email || "");
+    return u.toString();
+  }
+
+  function answerLabel(q, val) {
+    var question = QUESTIONS.filter(function(x) { return x.q === q; })[0];
+    var opt = question && question.options.filter(function(o) { return o.val === val; })[0];
+    return opt ? opt.label : val;
+  }
+
+  function submitLead() {
+    var answersByHeading = {};
+    QUESTIONS.forEach(function(q) { answersByHeading[q.title] = answerLabel(q.q, answers[q.q]); });
+
+    var payload = {
+      name: document.getElementById("cf-name").value.trim(),
+      phone: document.getElementById("cf-phone").value.trim(),
+      email: document.getElementById("cf-email").value.trim(),
+      suburb: answerLabel("q4", answers.q4),
+      // Supabase columns are fixed as q1..q6: q1 = project type,
+      // q2 = budget, q3 = timeframe; q4-q6 are unused by this form.
+      q1: answers.q1,
+      q2: answers.q2,
+      q3: answers.q3,
+      answers: answersByHeading,
+      lead_source: tracking.lead_source,
+      campaign: tracking.campaign,
+      ad_name: tracking.ad_name,
+      adset: tracking.adset,
+      utm_source: tracking.utm_source,
+      utm_medium: tracking.utm_medium,
+      utm_campaign: tracking.utm_campaign,
+      utm_content: tracking.utm_content,
+      utm_adset: tracking.utm_adset,
+      utm_ad: tracking.utm_ad,
+      page_url: tracking.page_url,
+      honeypot: document.getElementById("cf-hp").value,
+      created_at: brisbaneTimestamp()
+    };
+
+    return fetch("/api/submit-lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function(err) { console.error("Lead submission failed:", err); });
+  }
+
+  </script>
+  </body> 
+  </html>
